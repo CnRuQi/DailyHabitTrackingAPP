@@ -135,7 +135,7 @@ app/build/outputs/apk/debug/app-debug.apk
 app/build/outputs/apk/release/app-release-unsigned.apk
 ~~~
 
-Release 当前是未签名 APK，正式发布前需要配置签名信息。
+`assembleRelease` 默认产出未签名 APK（`app/build.gradle.kts` 不内置签名密钥与口令）。仓库中的 `app/release/app-release.apk` 已提供使用外部本地密钥（不入库）签名的最新 Kotlin + Compose Release APK，可直接安装；若设备曾安装过不同签名密钥构建的旧版本，需先卸载后再安装。
 
 ## 旧版数据迁移
 
@@ -155,7 +155,7 @@ Release 当前是未签名 APK，正式发布前需要配置签名信息。
 - 当前模型仍是每日习惯，不包含复杂周期规则。
 - 旧 Java/XML 文件仍在源码树中，待完成升级验证和真机冒烟后删除。
 - Android 设备上的通知权限、精确闹钟、相机和相册行为需要在真机或可用模拟器上验收。
-- Release 尚未配置正式签名。
+- `app/build.gradle.kts` 未内置正式签名配置，Release 签名密钥需在本地仓库外独立管理（预构建签名包位于 `app/release/app-release.apk`）。
 
 设计说明和实施计划位于：
 
