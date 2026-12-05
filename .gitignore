@@ -7,13 +7,25 @@
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
+.idea/
 .DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
 local.properties
-.idea/
+
+# Local Android/Gradle/Kotlin caches
+.android/
+.gradle-user-home/
+.kotlin/
+
+# Signing keys & local secrets
+*.jks
+*.keystore
+*.p12
+.env
+.env.*
 
 # Node.js
 node_modules/
