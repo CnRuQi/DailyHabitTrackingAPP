@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
@@ -23,9 +21,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
-fun HabitImage(uri: String?, modifier: Modifier = Modifier) {
+fun HabitImage(
+    uri: String?,
+    modifier: Modifier = Modifier,
+    contentDescription: String = "习惯图片"
+) {
     val context = LocalContext.current
     val bitmap = produceState<android.graphics.Bitmap?>(initialValue = null, uri) {
         value = withContext(Dispatchers.IO) {
@@ -37,13 +41,13 @@ fun HabitImage(uri: String?, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.primaryContainer),
+            .background(MiuixTheme.colorScheme.secondaryContainer),
         contentAlignment = Alignment.Center
     ) {
         if (bitmap != null) {
             Image(
                 bitmap = bitmap.asImageBitmap(),
-                contentDescription = "习惯图片",
+                contentDescription = contentDescription,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
@@ -51,7 +55,7 @@ fun HabitImage(uri: String?, modifier: Modifier = Modifier) {
             Icon(
                 imageVector = Icons.Outlined.Image,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                tint = MiuixTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(26.dp)
             )
         }

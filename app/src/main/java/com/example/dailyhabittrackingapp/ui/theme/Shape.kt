@@ -1,13 +1,9 @@
 package com.example.dailyhabittrackingapp.ui.theme
 
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
-val DailyHabitShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(18.dp),
-    extraLarge = RoundedCornerShape(24.dp)
-)
+val HabitSmallShape = RoundedCornerShape(10.dp)
+val HabitMediumShape = RoundedCornerShape(14.dp)
+val HabitCardShape = RoundedCornerShape(18.dp)
+val HabitLargeShape = RoundedCornerShape(24.dp)

@@ -20,7 +20,7 @@
 ## 技术栈
 
 - Kotlin 2.2.10
-- Jetpack Compose、Material 3、Navigation Compose
+- Jetpack Compose、Miuix 0.7.2（界面组件与主题底座，设计契约见 `DESIGN.md`）、Navigation Compose
 - AndroidX ViewModel、Lifecycle、StateFlow
 - Room 2.7.2：新数据库 `habit_room.db`
 - DataStore Preferences：会话和用户设置
@@ -32,9 +32,9 @@
 
 | 项目 | 版本 |
 | --- | --- |
-| Gradle Wrapper | 9.7.0 |
-| Android Gradle Plugin | 9.3.1 |
-| Compile SDK | 36.1 |
+| Gradle Wrapper | 9.7.1 |
+| Android Gradle Plugin | 9.3.1（内置 Kotlin） |
+| Compile SDK | 36 |
 | Target SDK | 36 |
 | Min SDK | 28 |
 | Gradle 运行时 JDK | 21 |
@@ -57,7 +57,7 @@ app/src/main/java/com/example/dailyhabittrackingapp/
     ├── home/         首页、日历、搜索、筛选和打卡
     ├── navigation/   Compose 导航
     ├── profile/      统计、成就、主题、提醒和退出
-    └── theme/        Material 3 主题
+    └── theme/        Miuix 主题（Morning Ledger 晨光手账 Token）
 ~~~
 
 应用采用单 Activity 结构，数据流向如下：

@@ -2,22 +2,13 @@ package com.example.dailyhabittrackingapp.ui.navigation
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.core.app.NotificationManagerCompat
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -41,6 +32,12 @@ import com.example.dailyhabittrackingapp.ui.profile.ProfileScreen
 import com.example.dailyhabittrackingapp.ui.profile.ProfileViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
+import top.yukonga.miuix.kmp.basic.NavigationBar
+import top.yukonga.miuix.kmp.basic.NavigationItem
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.icons.useful.NavigatorSwitch
+import top.yukonga.miuix.kmp.icon.icons.useful.Personal
 
 @Composable
 fun MainNavGraph(
@@ -67,38 +64,38 @@ fun MainNavGraph(
         }
     }
 
+    // 顶层唯一 Miuix Scaffold + 唯一默认 MiuixPopupHost；子页面不再叠加默认 popupHost。
     Scaffold(
+        modifier = Modifier.fillMaxSize(),
         bottomBar = {
             if (route == AppRoute.Home || route == AppRoute.Profile) {
-                NavigationBar {
-                    NavigationBarItem(
-                        selected = route == AppRoute.Home,
-                        onClick = { navController.navigateHome() },
-                        icon = { androidx.compose.material3.Icon(Icons.Outlined.Home, contentDescription = null) },
-                        label = { Text("首页") },
-                        modifier = Modifier.semantics { contentDescription = "首页" }
-                    )
-                    NavigationBarItem(
-                        selected = route == AppRoute.Profile,
-                        onClick = {
+                NavigationBar(
+                    items = listOf(
+                        NavigationItem("首页", MiuixIcons.Useful.NavigatorSwitch),
+                        NavigationItem("我的", MiuixIcons.Useful.Personal)
+                    ),
+                    selected = if (route == AppRoute.Profile) 1 else 0,
+                    onClick = { index ->
+                        if (index == 0) {
+                            navController.navigateHome()
+                        } else {
                             navController.navigate(AppRoute.Profile) {
                                 popUpTo(AppRoute.Home) { saveState = true }
                                 launchSingleTop = true
                                 restoreState = true
                             }
-                        },
-                        icon = { androidx.compose.material3.Icon(Icons.Outlined.Person, contentDescription = null) },
-                        label = { Text("我的") },
-                        modifier = Modifier.semantics { contentDescription = "我的" }
-                    )
-                }
+                        }
+                    }
+                )
             }
         }
     ) { padding ->
         NavHost(
             navController = navController,
             startDestination = AppRoute.Home,
-            modifier = Modifier.fillMaxSize().padding(padding)
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
         ) {
             composable(AppRoute.Home) {
                 val factory = remember(session.userId) {
