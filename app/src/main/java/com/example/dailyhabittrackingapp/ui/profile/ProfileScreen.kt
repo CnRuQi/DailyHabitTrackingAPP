@@ -139,7 +139,7 @@ fun ProfileScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .testTag("profile-list"),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 32.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 48.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             item(key = "page-title") {
@@ -342,7 +342,11 @@ fun ProfileScreen(
                                 colors = ButtonDefaults.buttonColorsPrimary(),
                                 modifier = Modifier.height(48.dp)
                             ) {
-                                Text("去开启", style = MiuixTheme.textStyles.button)
+                                Text(
+                                    "去开启",
+                                    style = MiuixTheme.textStyles.button,
+                                    color = MiuixTheme.colorScheme.onPrimary
+                                )
                             }
                         }
                     }

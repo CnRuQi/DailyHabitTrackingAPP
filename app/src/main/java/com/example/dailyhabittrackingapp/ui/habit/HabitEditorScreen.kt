@@ -139,10 +139,12 @@ fun HabitEditorScreen(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         popupHost = {},
+        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0),
         containerColor = MiuixTheme.colorScheme.surface,
         topBar = {
             SmallTopAppBar(
                 title = if (isEditing) "编辑习惯" else "新建习惯",
+                defaultWindowInsetsPadding = false,
                 horizontalPadding = 20.dp,
                 navigationIcon = {
                     IconButton(
@@ -169,7 +171,6 @@ fun HabitEditorScreen(
                         colors = ButtonDefaults.buttonColorsPrimary(),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .navigationBarsPadding()
                             .imePadding()
                             .padding(horizontal = 20.dp, vertical = 10.dp)
                             .height(52.dp)
@@ -185,11 +186,12 @@ fun HabitEditorScreen(
                                 )
                             )
                             Spacer(Modifier.width(10.dp))
-                            Text("保存中…", style = MiuixTheme.textStyles.button)
+                            Text("保存中…", style = MiuixTheme.textStyles.button, color = MiuixTheme.colorScheme.onPrimary)
                         } else {
                             Text(
                                 text = if (isEditing) "保存修改" else "保存习惯",
-                                style = MiuixTheme.textStyles.button
+                                style = MiuixTheme.textStyles.button,
+                                color = MiuixTheme.colorScheme.onPrimary
                             )
                         }
                     }

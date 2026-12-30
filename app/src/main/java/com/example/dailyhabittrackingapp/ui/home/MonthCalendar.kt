@@ -186,7 +186,7 @@ private fun CalendarDayCell(
     ) {
         Column(
             modifier = Modifier
-                .size(38.dp)
+                .size(40.dp)
                 .background(circleColor, CircleShape)
                 .then(
                     when {
@@ -208,7 +208,8 @@ private fun CalendarDayCell(
                 text = date.dayOfMonth.toString(),
                 color = foreground,
                 style = MiuixTheme.textStyles.footnote1,
-                fontSize = 12.sp,
+                fontSize = 11.sp,
+                lineHeight = 13.sp,
                 fontWeight = if (isToday || checked) FontWeight.SemiBold else FontWeight.Normal
             )
             if (checked) {
@@ -216,7 +217,7 @@ private fun CalendarDayCell(
                     imageVector = MiuixIcons.Basic.Check,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.onPrimary,
-                    modifier = Modifier.size(10.dp)
+                    modifier = Modifier.size(9.dp)
                 )
             }
         }

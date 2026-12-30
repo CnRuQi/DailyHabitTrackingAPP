@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Icon
@@ -34,7 +35,7 @@ fun HabitImage(
     val bitmap = produceState<android.graphics.Bitmap?>(initialValue = null, uri) {
         value = withContext(Dispatchers.IO) {
             uri?.takeIf(String::isNotBlank)?.let {
-                runCatching { decodeSampledBitmap(context, Uri.parse(it)) }.getOrNull()
+                runCatching { decodeSampledBitmap(context, it.toUri()) }.getOrNull()
             }
         }
     }.value

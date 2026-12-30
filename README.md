@@ -75,31 +75,27 @@ Compose Screen
 
 ### 1. 安装 Android SDK 和 JDK
 
-需要安装 Android SDK Platform 36、对应 Build Tools，以及 JDK 21。Windows 开发机可以使用：
-
-~~~text
-JDK: D:\DevTools\Java\jdk-21.0.2
-SDK: D:\DevTools\Android\Sdk
-~~~
+需要安装 Android SDK Platform 36、Build Tools 36.0.0 以及 JDK 21。
 
 项目的 `local.properties` 不提交到版本库。若 Android Studio 找不到 SDK，请在项目根目录创建或修改该文件：
 
 ~~~properties
-sdk.dir=D\:\\DevTools\\Android\\Sdk
+sdk.dir=<你的 Android SDK 路径，例如 C\:\\Android\\Sdk>
 ~~~
 
-不要删除 SDK 目录（`D:\DevTools\Android\Sdk`）；结束 Java/Gradle 进程只会停止当前构建，下一次构建会重新启动 Gradle 进程。
+### 2. 构建源与 CI
 
-### 2. 配置依赖源
+项目使用官方构建源（Gradle Wrapper 使用 `https://services.gradle.org/distributions/gradle-9.7.1-bin.zip`，插件与依赖仓库使用 `google()`、`mavenCentral()` 与 `gradlePluginPortal()`），避免镜像站拦截或缺失依赖导致构建失败。
 
-Gradle Wrapper 使用腾讯镜像下载 Gradle 发行包；插件和依赖仓库已配置阿里云镜像，并保留 Google Maven 与 Maven Central 作为兼容来源。首次构建仍需要网络访问依赖仓库。
+项目已接入 GitHub Actions CI（`.github/workflows/android-ci.yml`），在每次推送 `main` 或发起 PR 时自动执行 Debug 构建、JVM/Robolectric 单测、AndroidTest 编译与 Lint 检查。
 
 ## 构建和测试
 
 在项目根目录打开 PowerShell：
 
 ~~~powershell
-$env:JAVA_HOME = 'D:\DevTools\Java\jdk-21.0.2'
+$env:JAVA_HOME = '<你的 JDK 21 根目录>'
+$env:ANDROID_HOME = '<你的 Android SDK 根目录>'
 .\gradlew.bat :app:assembleDebug
 ~~~
 
@@ -135,7 +131,7 @@ app/build/outputs/apk/debug/app-debug.apk
 app/build/outputs/apk/release/app-release-unsigned.apk
 ~~~
 
-`assembleRelease` 默认产出未签名 APK（`app/build.gradle.kts` 不内置签名密钥与口令）。仓库中的 `app/release/app-release.apk` 已提供使用外部本地密钥（不入库）签名的最新 Kotlin + Compose Release APK，可直接安装；若设备曾安装过不同签名密钥构建的旧版本，需先卸载后再安装。
+`assembleRelease` 默认产出未签名 APK（`app/build.gradle.kts` 不内置签名密钥与口令）。仓库中已跟踪的 `app/release/app-release.apk` 为先前的 Kotlin + Compose 签名构建（`5bb238e`，2026-12-05，Miuix 0.7.2 重建前版本）；如需包含最新 Miuix 界面的正式包，请在本地使用仓库外独立管理的签名密钥重新签名构建。若设备曾安装过不同签名密钥构建的旧版本，需先卸载后再安装。
 
 ## 旧版数据迁移
 
@@ -155,7 +151,7 @@ app/build/outputs/apk/release/app-release-unsigned.apk
 - 当前模型仍是每日习惯，不包含复杂周期规则。
 - 旧 Java/XML 文件仍在源码树中，待完成升级验证和真机冒烟后删除。
 - Android 设备上的通知权限、精确闹钟、相机和相册行为需要在真机或可用模拟器上验收。
-- `app/build.gradle.kts` 未内置正式签名配置，Release 签名密钥需在本地仓库外独立管理（预构建签名包位于 `app/release/app-release.apk`）。
+- `app/build.gradle.kts` 未内置正式签名配置，Release 签名密钥需在本地仓库外独立管理（`app/release/app-release.apk` 仍为 Miuix 0.7.2 重建前的 `5bb238e` 签名包，待本地使用外部密钥重新打包）。
 
 设计说明和实施计划位于：
 

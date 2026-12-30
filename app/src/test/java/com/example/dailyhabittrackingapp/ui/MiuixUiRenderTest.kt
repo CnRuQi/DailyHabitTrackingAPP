@@ -187,11 +187,12 @@ class MiuixUiRenderTest {
         db.checkInDao().insert(CheckInEntity(userId = userId, habitId = idA, checkinDate = today.toString()))
         db.checkInDao().insert(CheckInEntity(userId = userId, habitId = idA, checkinDate = today.minusDays(1).toString()))
         db.checkInDao().insert(CheckInEntity(userId = userId, habitId = idA, checkinDate = today.minusDays(2).toString()))
+        val historicalDay = if (today.dayOfMonth == 2) currentMonth.atDay(1) else currentMonth.atDay(2)
         db.checkInDao().insert(
             CheckInEntity(
                 userId = userId,
                 habitId = idB,
-                checkinDate = currentMonth.atDay(2).toString()
+                checkinDate = historicalDay.toString()
             )
         )
         return Triple(idA, idB, idC)
@@ -223,6 +224,17 @@ class MiuixUiRenderTest {
             }
         }
         return null
+    }
+
+    private fun auditRootDir(): File {
+        val configured = System.getProperty("miuix.audit.dir")?.trim().orEmpty()
+        val root = if (configured.isNotEmpty()) {
+            File(configured)
+        } else {
+            File(System.getProperty("java.io.tmpdir"), "dailyhabit-miuix-audit")
+        }
+        if (!root.exists()) root.mkdirs()
+        return root
     }
 
     private fun capturePng(name: String, tag: String = "canvas"): Bitmap {
@@ -258,7 +270,7 @@ class MiuixUiRenderTest {
             y += 24
         }
         assertTrue("截图颜色单一疑似空白: ${distinct.size} ($name)", distinct.size > 30)
-        val dir = File("P:/project/.miuix-ref/screenshots")
+        val dir = File(auditRootDir(), "screenshots")
         dir.mkdirs()
         val file = File(dir, "dailyhabit-$name.png")
         file.outputStream().use { output ->
@@ -599,7 +611,7 @@ class MiuixUiRenderTest {
         val logoutDialogBmp = capturePng("profile-logout-dialog-dark")
         val cornerBefore = lumOf(beforeLogoutDialog.getPixel(8, 8))
         val cornerAfter = lumOf(logoutDialogBmp.getPixel(8, 8))
-        File("P:/project/.miuix-ref/screenshots/dailyhabit-profile-before-logout-dark.png").delete()
+        File(auditRootDir(), "screenshots/dailyhabit-profile-before-logout-dark.png").delete()
         println("LOGOUT_DIALOG_DIM_PROBE before=$cornerBefore after=$cornerAfter")
         assertTrue("退出确认弹窗全屏遮罩压暗应生效: $cornerBefore -> $cornerAfter", cornerAfter < cornerBefore - 2.0)
         composeRule.onNodeWithText("确认退出").performClick()
@@ -852,7 +864,7 @@ class MiuixUiRenderTest {
             report.append("  under44dp=${small.size}: $small\n")
             assertTrue("${names[target]} 可点击节点横向越界: $overflow", overflow.isEmpty())
         }
-        File("P:/project/.miuix-ref/dailyhabit-layout-audit.txt").writeText(report.toString(), Charsets.UTF_8)
+        File(auditRootDir(), "dailyhabit-layout-audit.txt").writeText(report.toString(), Charsets.UTF_8)
     }
 
 

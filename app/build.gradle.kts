@@ -51,20 +51,6 @@ android {
     }
 }
 
-// 本机已有 Gradle daemon 持有旧 classes.jar 句柄（不可杀进程/不可停 daemon）；
-// BundleAllClasses 的输出为 RegularFileProperty(outputJar)，重定向文件名后下游经 Provider 自动消费新路径。
-afterEvaluate {
-    listOf(
-        "bundleDebugClassesToCompileJar" to "intermediates/compile_app_classes_jar/debug/bundleDebugClassesToCompileJar-miuix/classes-miuix.jar",
-        "bundleDebugClassesToRuntimeJar" to "intermediates/compile_app_classes_jar/debug/bundleDebugClassesToRuntimeJar-miuix/classes-miuix-runtime.jar"
-    ).forEach { (taskName, relativePath) ->
-        tasks.named(taskName).configure {
-            val prop = this@configure.javaClass.getMethod("getOutputJar").invoke(this) as org.gradle.api.file.RegularFileProperty
-            prop.set(layout.buildDirectory.file(relativePath))
-        }
-    }
-}
-
 dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)
@@ -92,7 +78,7 @@ dependencies {
     implementation(libs.recyclerview)
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation("org.robolectric:robolectric:4.17")
+    testImplementation(libs.robolectric)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.compose.ui.test.manifest)

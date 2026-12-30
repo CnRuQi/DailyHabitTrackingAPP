@@ -152,9 +152,14 @@ fun LoginScreen(
                     )
                 )
                 Spacer(Modifier.size(10.dp))
-                Text("登录中…", style = MiuixTheme.textStyles.button)
+                Text("登录中…", style = MiuixTheme.textStyles.button, color = MiuixTheme.colorScheme.onPrimary)
             } else {
-                Text("登录", style = MiuixTheme.textStyles.button, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "登录",
+                    style = MiuixTheme.textStyles.button,
+                    color = MiuixTheme.colorScheme.onPrimary,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -270,9 +275,14 @@ fun RegisterScreen(
                     )
                 )
                 Spacer(Modifier.size(10.dp))
-                Text("提交中…", style = MiuixTheme.textStyles.button)
+                Text("提交中…", style = MiuixTheme.textStyles.button, color = MiuixTheme.colorScheme.onPrimary)
             } else {
-                Text("注册新账户", style = MiuixTheme.textStyles.button, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "注册新账户",
+                    style = MiuixTheme.textStyles.button,
+                    color = MiuixTheme.colorScheme.onPrimary,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
         }
         Spacer(Modifier.height(8.dp))

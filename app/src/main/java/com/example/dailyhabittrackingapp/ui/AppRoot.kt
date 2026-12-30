@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -139,7 +140,7 @@ private fun StartupErrorScreen(message: String, onRetry: () -> Unit) {
         contentAlignment = Alignment.Center
     ) {
         Card(
-            modifier = Modifier.fillMaxSize(0.9f),
+            modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.defaultColors(
                 color = MiuixTheme.colorScheme.errorContainer,
                 contentColor = MiuixTheme.colorScheme.onErrorContainer
@@ -164,7 +165,7 @@ private fun StartupErrorScreen(message: String, onRetry: () -> Unit) {
                     .align(Alignment.End)
                     .padding(top = 20.dp)
             ) {
-                Text("重试")
+                Text("重试", color = MiuixTheme.colorScheme.onPrimary)
             }
         }
     }

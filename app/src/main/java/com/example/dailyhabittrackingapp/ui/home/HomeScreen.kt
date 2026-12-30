@@ -111,6 +111,7 @@ fun HomeScreen(
                 TopAppBar(
                 title = "小日常",
                 largeTitle = "小日常",
+                defaultWindowInsetsPadding = false,
                 horizontalPadding = 20.dp,
                 actions = {
                     IconButton(
@@ -185,7 +186,9 @@ fun HomeScreen(
                                     imageVector = MiuixIcons.Useful.Search,
                                     contentDescription = null,
                                     tint = MiuixTheme.colorScheme.onSecondaryContainer,
-                                    modifier = Modifier.size(20.dp)
+                                    modifier = Modifier
+                                        .padding(start = 12.dp, end = 8.dp)
+                                        .size(20.dp)
                                 )
                             },
                             trailingIcon = {
@@ -514,7 +517,11 @@ private fun EmptyHabits(hasFilter: Boolean, onAddHabit: () -> Unit, onReset: () 
                     .padding(top = 16.dp)
                     .height(48.dp)
             ) {
-                Text("新建第一个习惯", style = MiuixTheme.textStyles.button)
+                Text(
+                    "新建第一个习惯",
+                    style = MiuixTheme.textStyles.button,
+                    color = MiuixTheme.colorScheme.onPrimary
+                )
             }
         }
     }

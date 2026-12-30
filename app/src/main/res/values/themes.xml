@@ -9,10 +9,8 @@
         <item name="colorOnSecondary">@color/monet_on_primary</item>
         <item name="android:colorBackground">@color/monet_surface</item>
         <item name="colorSurface">@color/monet_surface</item>
-        <item name="android:statusBarColor">@color/monet_surface</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:navigationBarColor">@color/monet_surface_lowest</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
 </resources>
